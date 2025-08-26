@@ -1,0 +1,48 @@
+<div>
+  <h3>Employee Management</h3>
+  <button (click)="showAddForm()">Add Employee</button>
+
+  <div *ngIf="isFormVisible">
+    <h4>{{ selectedEmployee ? 'Edit Employee' : 'Add New Employee' }}</h4>
+    <form (ngSubmit)="saveEmployee()">
+      <div>
+        <label for="name">Name:</label>
+        <input id="name" type="text" [(ngModel)]="employeeForm.name" name="name" required>
+      </div>
+      <div>
+        <label for="email">Email:</label>
+        <input id="email" type="email" [(ngModel)]="employeeForm.email" name="email" required>
+      </div>
+      <div>
+        <label for="departmentId">Department ID:</label>
+        <input id="departmentId" type="number" [(ngModel)]="employeeForm.departmentId" name="departmentId" required>
+      </div>
+      <button type="submit">Save</button>
+      <button type="button" (click)="isFormVisible = false">Cancel</button>
+    </form>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees">
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.departmentId }}</td>
+        <td>
+          <button (click)="showEditForm(employee)">Edit</button>
+          <button (click)="deleteEmployee(employee)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

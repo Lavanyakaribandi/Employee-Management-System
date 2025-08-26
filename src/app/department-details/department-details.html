@@ -1,0 +1,13 @@
+<div *ngIf="departmentId">
+  <h2>Department Details for ID: {{ departmentId }}</h2>
+
+  <h3>Employees</h3>
+  <p>Employee list goes here...</p>
+
+  <h3>Regulations</h3>
+  <p>Regulation list goes here...</p>
+</div>
+
+<div *ngIf="!departmentId">
+  <p>Department not found or invalid ID.</p>
+</div>
