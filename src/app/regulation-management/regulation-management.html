@@ -1,1 +1,28 @@
-<p>regulation-management works!</p>
+<div class="regulation-management-modal">
+  <div class="modal-content">
+    <h3>Add Regulation</h3>
+    <form (ngSubmit)="saveRegulation()">
+      <label for="rlType">Type:</label>
+      <input id="rlType" name="rlType" [(ngModel)]="regulationForm.rlType" required />
+
+      <label for="rlDetails">Details:</label>
+      <textarea id="rlDetails" name="rlDetails" [(ngModel)]="regulationForm.rlDetails" required></textarea>
+
+      <label for="creationDate">Creation Date:</label>
+      <input id="creationDate" name="creationDate" type="date" [(ngModel)]="regulationForm.creationDate" required />
+      
+      <label for="status">Status:</label>
+      <input id="status" name="status" [(ngModel)]="regulationForm.status" required />
+      
+      <label for="department">Department:</label>
+      <select id="department" name="department" [(ngModel)]="regulationForm.department" required>
+        <option *ngFor="let dept of departments" [ngValue]="dept">{{ dept.name }}</option>
+      </select>
+
+      <div class="modal-actions">
+        <button type="submit">Add</button>
+        <button type="button" (click)="closeModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

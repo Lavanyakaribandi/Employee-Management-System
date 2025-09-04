@@ -1,0 +1,39 @@
+<div class="modal-overlay">
+  <div class="modal-content">
+    <h2>Add New Employee</h2>
+    <form (ngSubmit)="onSubmit()">
+      <div>
+        <label for="firstName">First Name:</label>
+        <input id="firstName" [(ngModel)]="employee.firstName" name="firstName" required>
+      </div>
+      <div>
+        <label for="lastName">Last Name:</label>
+        <input id="lastName" [(ngModel)]="employee.lastName" name="lastName" required>
+      </div>
+      <div>
+        <label for="dob">Date of Birth:</label>
+        <input id="dob" type="date" [(ngModel)]="employee.dob" name="dob" required>
+      </div>
+      <div>
+        <label for="email">Email:</label>
+        <input id="email" type="email" [(ngModel)]="employee.email" name="email" required>
+      </div>
+      <div>
+        <label for="department">Department:</label>
+        <select id="department" [(ngModel)]="employee.department.id" name="department" required>
+          <option *ngFor="let dept of departments" [ngValue]="dept.id">{{ dept.name }}</option>
+        </select>
+      </div>
+      <button type="submit">Add Employee</button>
+      <button type="button" (click)="closeModal()">Cancel</button>
+    </form>
+<div *ngIf="temporaryPassword !== null" class="password-display">
+  <h3>Employee Created Successfully!</h3>
+  <p>Employee ID: **{{ newEmployee?.id }}**</p>
+  <p>Username: **{{ newEmployee?.firstName }}**</p>
+  <p>Temporary Password: **{{ temporaryPassword }}**</p>
+  <p class="warning">**Please provide this password to the new employee.**</p>
+</div>
+
+  </div>
+</div>

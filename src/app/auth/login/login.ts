@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-login',
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
-  imports:[CommonModule,FormsModule]
+  imports: [CommonModule, FormsModule]
 })
 export class Login {
   user_id: string = '';
@@ -21,7 +21,7 @@ export class Login {
 
   loading: boolean = false;
 
-  constructor(private authService: Auth, private router: Router) {}
+  constructor(private authService: Auth, private router: Router) { }
 
   login() {
     this.loading = true;
@@ -37,9 +37,20 @@ export class Login {
       .login(userIdAsNumber, this.password, this.role)
       .pipe(finalize(() => (this.loading = false)))
       .subscribe({
-        next: (token: string) => { // Changed response to token
-          localStorage.setItem('token', token); // Use the response directly
-          this.router.navigate(['/dashboard']);
+        next: (token: string) => {
+          localStorage.setItem('token', token);
+
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          const userRole = payload.role;
+
+          if (userRole === 'ADMIN') {
+            this.router.navigate(['/dashboard']); 
+          } else if (userRole === 'USER') {
+            this.router.navigate(['/user-dashboard']); 
+          } else {
+            this.errorMessage = 'Unknown user role.';
+            console.error('Unknown user role:', userRole);
+          }
         },
         error: (err) => {
           this.errorMessage = 'Invalid credentials';

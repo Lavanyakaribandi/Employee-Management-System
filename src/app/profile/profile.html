@@ -1,0 +1,21 @@
+<div class="profile-container">
+    <h2>My Profile</h2>
+    <div *ngIf="loading" class="loading-message">Loading profile...</div>
+
+    <div *ngIf="!loading && employeeData" class="profile-card">
+        <div class="profile-header">
+            <span class="profile-icon">👤</span>
+            <h3 class="name">{{ employeeData.firstName }} {{ employeeData.lastName }}</h3>
+        </div>
+        <div class="profile-details">
+            <p><strong>Employee ID:</strong> {{ employeeData.id }}</p>
+            <p><strong>Email:</strong> {{ employeeData.email }}</p>
+            <p><strong>Date of Birth:</strong> {{ employeeData.dob }}</p>
+            <p><strong>Department:</strong> {{ employeeData.department?.name || 'N/A' }}</p>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && !employeeData" class="error-message">
+        <p>Profile data could not be loaded.</p>
+    </div>
+</div>

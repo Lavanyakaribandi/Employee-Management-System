@@ -1,0 +1,29 @@
+<div class="user-comments-container">
+  <h2>Employee Comments</h2>
+  <div *ngIf="employeeComments && employeeComments.length > 0">
+    <table border="1" style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th>Comment ID</th>
+          <th>Regulation ID</th>
+          <th>Comment</th>
+          <th>Creation Date</th>
+          <th>Department Name</th> </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let comment of employeeComments">
+          <td>{{ comment.id }}</td>
+          <td>{{ comment.regulation.id }}</td>
+          <td>{{ comment.commentText }}</td>
+          <td>{{ comment.commentDate }}</td>
+          <td>{{ comment.regulation.department.name }}</td> </tr>
+      </tbody>
+    </table>
+  </div>
+  <div *ngIf="!employeeComments || employeeComments.length === 0">
+    <p>No comments found for this employee.</p>
+  </div>
+  <div *ngIf="errorMessage">
+    <p class="error-message">{{ errorMessage }}</p>
+  </div>
+</div>

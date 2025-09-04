@@ -1,48 +1,34 @@
-<div>
-  <h3>Employee Management</h3>
-  <button (click)="showAddForm()">Add Employee</button>
+<div class="employee-management-container">
+  <div *ngIf="isFormVisible" class="employee-modal">
+    <div class="modal-content">
+      <h3>{{ employee ? 'Edit Employee' : 'Add Employee' }}</h3>
+      <form (ngSubmit)="saveEmployee()" #empForm="ngForm">
+        <label for="firstName">First Name:</label>
+        <input id="firstName" name="firstName" [(ngModel)]="employeeForm.firstName" required />
 
-  <div *ngIf="isFormVisible">
-    <h4>{{ selectedEmployee ? 'Edit Employee' : 'Add New Employee' }}</h4>
-    <form (ngSubmit)="saveEmployee()">
-      <div>
-        <label for="name">Name:</label>
-        <input id="name" type="text" [(ngModel)]="employeeForm.name" name="name" required>
-      </div>
-      <div>
+        <label for="lastName">Last Name:</label>
+        <input id="lastName" name="lastName" [(ngModel)]="employeeForm.lastName" required />
+
         <label for="email">Email:</label>
-        <input id="email" type="email" [(ngModel)]="employeeForm.email" name="email" required>
-      </div>
-      <div>
-        <label for="departmentId">Department ID:</label>
-        <input id="departmentId" type="number" [(ngModel)]="employeeForm.departmentId" name="departmentId" required>
-      </div>
-      <button type="submit">Save</button>
-      <button type="button" (click)="isFormVisible = false">Cancel</button>
-    </form>
-  </div>
+        <input id="email" name="email" [(ngModel)]="employeeForm.email" required />
 
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Department ID</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let employee of employees">
-        <td>{{ employee.id }}</td>
-        <td>{{ employee.name }}</td>
-        <td>{{ employee.email }}</td>
-        <td>{{ employee.departmentId }}</td>
-        <td>
-          <button (click)="showEditForm(employee)">Edit</button>
-          <button (click)="deleteEmployee(employee)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+        <label for="dob">Date of Birth:</label>
+        <input id="dob" name="dob" type="date" [(ngModel)]="employeeForm.dob" required />
+
+        <label for="department">Department:</label>
+        <select id="department" name="department" [(ngModel)]="employeeForm.department" required>
+          <option *ngFor="let dept of departments" [ngValue]="dept">{{ dept.name }}</option>
+        </select>
+
+        <div class="modal-actions">
+          <button type="submit">{{ employee ? 'Update' : 'Add' }}</button>
+          <button type="button" (click)="close.emit()">Cancel</button>
+        </div>
+      </form>
+      <div *ngIf="temporaryPassword !== null">
+        <h3>Employee Added!</h3>
+        <p>Temporary Password: {{ temporaryPassword }}</p>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,6 +1,9 @@
+// src/app/services/regulation.service.ts
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { Regulation } from '../models/regulation'; // Make sure to import the Regulation model
 
 @Injectable({
   providedIn: 'root'
@@ -10,44 +13,26 @@ export class RegulationService {
 
   constructor(private http: HttpClient) { }
 
-
-  getAllRegulations(): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/getAll`);
+  getAllRegulations(): Observable<Regulation[]> {
+    return this.http.get<Regulation[]>(`${this.apiUrl}/getAll`);
   }
 
+  getAssignedRegulations(userId: number): Observable<Regulation[]> {
+    return this.http.get<Regulation[]>(`${this.apiUrl}/assigned/${userId}`);
+  }
   
-
-  getAssignedRegulations(userId: number): Observable<any[]> {
-    return this.http.get<any[]>(`${this.apiUrl}/assigned/${userId}`);
+  createRegulation(regulation: Regulation): Observable<Regulation> {
+    return this.http.post<Regulation>(`${this.apiUrl}/create`, regulation);
   }
-
- 
-
-  createRegulation(regulation: any): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/create`, regulation);
-  }
-
-
-
-  getRegulationById(id: number): Observable<any> {
-    return this.http.get<any>(`${this.apiUrl}/byId/${id}`);
-  }
-
- 
-
-  updateRegulation(id: number, regulation: any): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/update/${id}`, regulation);
-  }
-
- 
-
-  deleteRegulation(id: number): Observable<string> {
-    return this.http.delete(`${this.apiUrl}/delete/${id}`, { responseType: 'text' });
-  }
-
- 
   
-  checkCompliance(regulationId: number): Observable<string> {
+  getRegulationById(id: number): Observable<Regulation> {
+    return this.http.get<Regulation>(`${this.apiUrl}/byId/${id}`);
+  }
+
+   checkCompliance(regulationId: number): Observable<string> {
     return this.http.put(`${this.apiUrl}/checkCompliance/${regulationId}`, {}, { responseType: 'text' });
+  }
+  getRegulationsByDepartmentId(departmentId: number): Observable<Regulation[]> {
+    return this.http.get<Regulation[]>(`${this.apiUrl}/by-department/${departmentId}`);
   }
 }

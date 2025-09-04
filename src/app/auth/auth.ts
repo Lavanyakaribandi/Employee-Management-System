@@ -16,24 +16,38 @@ export class Auth {
   login(user_id: number, password: string, role: string): Observable<any> {
     const loginPayload = { user_id: user_id, password: password, role: role };
     return this.http.post(`${this.baseUrl}/login`, loginPayload, { responseType: 'text' }).pipe(
-      tap(token => console.log('Received token:', token))
+      tap(token => {
+        if (isPlatformBrowser(this.platformId)) {
+          // Store the token in localStorage upon successful login
+          localStorage.setItem('token', token);
+        }
+        console.log('Received and stored token:', token);
+      })
     );
   }
 
-
   isLoggedIn(): boolean {
-  if (isPlatformBrowser(this.platformId)) {
-    const token = localStorage.getItem('token');
-    return !!token;
+    if (isPlatformBrowser(this.platformId)) {
+      // Check if a token exists in localStorage
+      const token = localStorage.getItem('token');
+      // Return true if the token is not null or undefined
+      return !!token;
+    }
+    // For server-side rendering, return false as localStorage isn't available
+    return false;
   }
-  return false; // Return false if not in a browser environment
-}
 
   logout(): void {
-    localStorage.removeItem('token');
+    if (isPlatformBrowser(this.platformId)) {
+      // Remove the token on logout
+      localStorage.removeItem('token');
+    }
   }
 
   getToken(): string | null {
-    return localStorage.getItem('token');
+    if (isPlatformBrowser(this.platformId)) {
+      return localStorage.getItem('token');
+    }
+    return null;
   }
 }

@@ -1,0 +1,24 @@
+.profile-card {
+  width: 80%; /* Adjust width as needed */
+  max-width: 600px; /* Optional: Sets a max width for large screens */
+  margin: 50px auto; /* Centers the box horizontally and adds top margin */
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #f9f9f9;
+  text-align: center; 
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  font-size: 2rem;
+}
+
+.loading-message,
+.error-message {
+  text-align: center;
+  margin-top: 20px;
+  color: #555;
+}

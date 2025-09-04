@@ -1,0 +1,151 @@
+.delete-department-btn {
+  background: #ffe0e0;
+  color: #b71c1c;
+  border: 1px solid #f3bcbc;
+  border-radius: 6px;
+  padding: 0.3rem 1rem;
+  font-size: 0.95rem;
+  margin-left: 0.7rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.delete-department-btn:hover {
+  background: #f3bcbc;
+  color: black;
+}
+.add-department-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fffaf6;
+  border-radius: 10px;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  min-width: 320px;
+}
+.modal-content h3 {
+  margin-top: 0;
+  color: #6d4c41;
+}
+.modal-content label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #6d4c41;
+}
+.modal-content input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #e7d9c7;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  background: #f6f2ee;
+}
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.modal-actions button {
+  background: #f3e9df;
+  color: #6d4c41;
+  border: 1px solid #e7d9c7;
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.modal-actions button:hover {
+  background: #e7d9c7;
+}
+.error-message {
+  color: #b71c1c;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+.department-management-container {
+  background: #f6f2ee;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+.department-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.department-table th, .department-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e7d9c7;
+  text-align: left;
+}
+
+.department-table th {
+  background: #f3e9df;
+  color: #6d4c41;
+  font-weight: 600;
+}
+
+.department-table tr:last-child td {
+  border-bottom: none;
+}
+
+.add-department-btn {
+  background: #f3e9df;
+  color: #6d4c41;
+  border: 1px solid #e7d9c7;
+  border-radius: 6px;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-department-btn:hover {
+  background: #e7d9c7;
+}
+
+.view-details-link {
+  color: #6d4c41;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.view-details-link:hover {
+  color: #a1887f;
+}
+
+
+
+.add-employee-btn {
+  background: #e0f7fa;
+  color: #006064;
+  border: 1px solid #b2ebf2;
+  border-radius: 6px;
+  padding: 0.3rem 1rem;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.add-employee-btn:hover {
+  background: #b2ebf2;
+  color: #004d40;
+}

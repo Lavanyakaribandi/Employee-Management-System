@@ -1,7 +1,27 @@
-<div>
-  <h2>Department Management</h2>
 
-  <table>
+
+
+<div class="department-management-container">
+  <h2>Department Management</h2>
+  <button class="add-department-btn" (click)="showAddDepartment = true">+ Add Department</button>
+
+  <!-- Debug line removed for cleaner UI -->
+
+  <div *ngIf="showAddDepartment" class="add-department-modal">
+    <div class="modal-content">
+      <h3>Add Department</h3>
+      <form (ngSubmit)="addDepartment()" #addDeptForm="ngForm">
+        <label for="deptName">Department Name:</label>
+        <input id="deptName" name="deptName" [(ngModel)]="newDepartmentName" required />
+        <div class="modal-actions">
+          <button type="submit" [disabled]="!newDepartmentName.trim()">Add</button>
+          <button type="button" (click)="showAddDepartment = false">Cancel</button>
+        </div>
+      </form>
+      <div *ngIf="addDeptError" class="error-message">{{ addDeptError }}</div>
+    </div>
+  </div>
+  <table class="department-table">
     <thead>
       <tr>
         <th>ID</th>
@@ -13,11 +33,11 @@
       <tr *ngFor="let department of departments">
         <td>{{ department.id }}</td>
         <td>{{ department.name }}</td>
-        <td>
-          <a [routerLink]="['/dashboard/departments', department.id]">View Details</a>
+        <td style="display: flex; justify-content: space-between; align-items: center;">
+          <a [routerLink]="['/dashboard/departments', department.id]" class="view-details-link">View Details</a>
+          <button class="delete-department-btn" (click)="deleteDepartment(department.id)">Delete</button>
         </td>
       </tr>
     </tbody>
   </table>
-  
-  </div>
+</div>

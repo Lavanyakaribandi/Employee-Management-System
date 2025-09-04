@@ -1,0 +1,23 @@
+<div class="user-dashboard">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <h1>Employee Management System</h1>
+    </div>
+    <div class="navbar-profile">
+      <div class="profile-icon" (click)="toggleProfileMenu()">
+        <i class="fas fa-user-circle"></i>
+      </div>
+      <div *ngIf="isProfileMenuOpen" class="profile-menu">
+        <div class="profile-info">
+          <p>{{ employeeName }}</p>
+        </div>
+        <ul>
+          <li><a (click)="viewProfile()">View Profile</a></li>
+          <li><a (click)="logout()">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <router-outlet></router-outlet>
+</div>

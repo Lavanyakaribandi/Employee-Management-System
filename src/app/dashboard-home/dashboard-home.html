@@ -1,0 +1,62 @@
+<h2>Welcome to Your Dashboard</h2>
+<p>Department: {{ departmentName }}</p>
+
+<div class="regulations-section">
+  <h3>My Regulations</h3>
+  <p *ngIf="loading">Loading regulations...</p>
+  <div *ngIf="!loading">
+    <ul *ngIf="regulations.length > 0; else noRegulations">
+      <li *ngFor="let regulation of regulations">
+        <div class="regulation-item">
+          <h4>{{ regulation.rlType }} - {{ regulation.rlDetails }}</h4>
+          <!-- <p><strong>Status:</strong> {{ regulation.status }}</p> -->
+
+          <div class="comments-toggle" (click)="toggleComments(regulation)">
+            <h5>
+              View/Add Comments
+              <span class="toggle-icon">{{ regulation.showComments ? '▼' : '►' }}</span>
+            </h5>
+          </div>
+          <div class="comments-section-container">
+            <div *ngIf="regulation.showComments" class="comments-section">
+              <div *ngIf="regulation.comments.length > 0; else noComments">
+                <h6>Existing Comments:</h6>
+                <div class="comments-table">
+                  <div class="table-header">
+                    <span>Comment</span>
+                    <span>Employee</span>
+                    <span>Actions</span>
+                  </div>
+                  <div class="table-body">
+                    <div class="table-row" *ngFor="let comment of regulation.comments; trackBy: trackByCommentId">
+                      <p>{{ comment.commentText }}</p>
+                      <p>{{ comment.employee.firstName }} {{ comment.employee.lastName }}</p>
+                      <div>
+                        <button *ngIf="comment.isEditable" (click)="editComment(comment, regulation)">Edit</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noComments>
+                <p>No comments for this regulation yet.</p>
+              </ng-template>
+
+              <div class="add-comment-form" *ngIf="!regulation.myComment || editingComment">
+                <textarea [(ngModel)]="regulation.newCommentText" placeholder="Add or update your comment..."></textarea>
+                <button [disabled]="isSubmittingComment" (click)="saveComment(regulation.id!)">
+                  {{ editingComment ? 'Update Comment' : 'Add Comment' }}
+                  <span *ngIf="isSubmittingComment">...</span>
+                </button>
+                <button *ngIf="editingComment" (click)="cancelEdit()">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <ng-template #noRegulations>
+      <p>No regulations have been assigned to your department yet.</p>
+    </ng-template>
+  </div>
+</div>
